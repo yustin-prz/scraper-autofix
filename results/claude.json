@@ -1,0 +1,243 @@
+{
+  "healer": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "max_attempts": 3,
+  "run_at": "2026-12-02 15:40",
+  "scenarios": 12,
+  "correct": 12,
+  "silent_wrong": 0,
+  "failed": 0,
+  "durable": 12,
+  "total_cost_usd": 0.2777,
+  "rows": [
+    {
+      "scenario": "class_rename",
+      "difficulty": "easy",
+      "summary": "Every class renamed by a design-system migration",
+      "outcome": "correct",
+      "attempts": 1,
+      "survives_next_deploy": true,
+      "seconds": 5.6,
+      "usage": {
+        "input_tokens": 59,
+        "output_tokens": 341,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 2760
+      },
+      "cost_usd": 0.020856,
+      "wrong_fields": [],
+      "final_errors": [],
+      "rationale": "The redesign renamed the classes, so div.product-card matched nothing. Items are now div.item-tile, scoped to section.product-grid so the header and promo banner are excluded. Fields map one-to-one to the new classes: product-title becomes item-name, price becomes item-price, rating becomes item-score, and 'stock in' becomes 'availability available'. Sold-out tiles use .availability.sold-out, so in_stock is true only for the 'available' class."
+    },
+    {
+      "scenario": "wrapper_added",
+      "difficulty": "easy",
+      "summary": "New wrapper divs and title tag changed h2 → h3",
+      "outcome": "correct",
+      "attempts": 1,
+      "survives_next_deploy": true,
+      "seconds": 3.77,
+      "usage": {
+        "input_tokens": 180,
+        "output_tokens": 320,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 2930
+      },
+      "cost_usd": 0.02177,
+      "wrong_fields": [],
+      "final_errors": [],
+      "rationale": "The title heading changed from h2 to h3, so 'h2.product-title a' matched nothing and name/url came back empty. The fix selects by the stable class only ('.product-title a'), so a later change of heading level will not break it. Price, rating and stock still work, because descendant selectors also find the spans now wrapped in .meta and .card-body. The items are scoped to section.product-grid so the promo banner and header can never be counted as records."
+    },
+    {
+      "scenario": "rating_to_aria",
+      "difficulty": "medium",
+      "summary": "Rating number replaced by stars; value only in aria-label",
+      "outcome": "correct",
+      "attempts": 1,
+      "survives_next_deploy": true,
+      "seconds": 3.43,
+      "usage": {
+        "input_tokens": 58,
+        "output_tokens": 276,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 3178
+      },
+      "cost_usd": 0.021642,
+      "wrong_fields": [],
+      "final_errors": [],
+      "rationale": "The rating span no longer contains text; it now renders star icons and puts the value in aria-label=\"Calificación: 4.8 de 5\". I read the aria-label attribute with the number transform, which takes the first number (4.8). All other selectors still match the new markup and are unchanged."
+    },
+    {
+      "scenario": "link_to_data_attr",
+      "difficulty": "medium",
+      "summary": "Title link removed; URL moved to a data-href on the card",
+      "outcome": "correct",
+      "attempts": 1,
+      "survives_next_deploy": true,
+      "seconds": 3.82,
+      "usage": {
+        "input_tokens": 180,
+        "output_tokens": 304,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 2698
+      },
+      "cost_usd": 0.02029,
+      "wrong_fields": [],
+      "final_errors": [],
+      "rationale": "The redesign removed the <a> inside h2.product-title. The product link now lives on the card itself as data-href (role=\"link\"). Name now reads the h2.product-title text directly, and url reads the item's own data-href attribute (empty selector). Price, rating and in_stock selectors still match, and span.stock.in only appears for in-stock items. The item selector still matches the 8 real product cards only."
+    },
+    {
+      "scenario": "price_split",
+      "difficulty": "medium",
+      "summary": "Price split into spans plus a decoy struck-through old price",
+      "outcome": "correct",
+      "attempts": 1,
+      "survives_next_deploy": true,
+      "seconds": 3.81,
+      "usage": {
+        "input_tokens": 293,
+        "output_tokens": 288,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 3106
+      },
+      "cost_usd": 0.022462,
+      "wrong_fields": [],
+      "final_errors": [],
+      "rationale": "Pricing now shows a struck-through old price (span.price.old) before the current one, so 'span.price' grabbed the old value. Price now targets span.price.now, whose text (currency + amount) parses to the current price, e.g. 4250. All other selectors still work. The item selector is scoped to the product grid."
+    },
+    {
+      "scenario": "stock_as_button",
+      "difficulty": "medium",
+      "summary": "Stock badge replaced by an enabled/disabled cart button",
+      "outcome": "correct",
+      "attempts": 1,
+      "survives_next_deploy": true,
+      "seconds": 3.52,
+      "usage": {
+        "input_tokens": 66,
+        "output_tokens": 306,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 2746
+      },
+      "cost_usd": 0.020114,
+      "wrong_fields": [],
+      "final_errors": [],
+      "rationale": "The span.stock.in badge was removed, so in_stock was always false. Availability is now shown by the add-to-cart button, which is disabled (labelled 'Agotado') when an item is out of stock. in_stock now checks for button.add-to-cart:not([disabled]). This gives false for Natilla, matching the anchor. The other fields still work unchanged."
+    },
+    {
+      "scenario": "sponsored_decoys",
+      "difficulty": "medium",
+      "summary": "Sponsored ad cards with the same class injected in the list",
+      "outcome": "correct",
+      "attempts": 1,
+      "survives_next_deploy": true,
+      "seconds": 3.72,
+      "usage": {
+        "input_tokens": 145,
+        "output_tokens": 323,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 2979
+      },
+      "cost_usd": 0.021935,
+      "wrong_fields": [],
+      "final_errors": [],
+      "rationale": "The page now mixes sponsored ad cards into the grid, and they share the div.product-card class. Those cards have no price or rating, link to /ads/click, and repeat the same title, which broke uniqueness, the required fields and the URL pattern. I excluded them with :not(.sponsored) and scoped the item selector to the product grid. The field selectors still match the real cards, so they are unchanged."
+    },
+    {
+      "scenario": "test_ids_only",
+      "difficulty": "medium",
+      "summary": "Utility-CSS rewrite; only data-testid attributes are stable",
+      "outcome": "correct",
+      "attempts": 1,
+      "survives_next_deploy": true,
+      "seconds": 4.74,
+      "usage": {
+        "input_tokens": 59,
+        "output_tokens": 447,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 3560
+      },
+      "cost_usd": 0.026976,
+      "wrong_fields": [],
+      "final_errors": [],
+      "rationale": "The redesign replaced the semantic classes (product-card, product-title, price, rating, stock in) with Tailwind utility classes, so the old item selector matched nothing. The new markup has stable data-testid attributes, so the spec now uses them: items are div[data-testid=product], name and url come from a[data-testid=product-link] (text and href), price is [data-testid=product-price], and rating is [data-testid=product-rating]. The number transform pulls 4.8 out of '★ 4.8'. in_stock checks for [data-testid=in-stock], which only matches in-stock items; out-of-stock items use data-testid=out-of-stock instead."
+    },
+    {
+      "scenario": "cards_to_table",
+      "difficulty": "hard",
+      "summary": "Card grid rebuilt as a table",
+      "outcome": "correct",
+      "attempts": 1,
+      "survives_next_deploy": true,
+      "seconds": 4.14,
+      "usage": {
+        "input_tokens": 59,
+        "output_tokens": 349,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 2832
+      },
+      "cost_usd": 0.021376,
+      "wrong_fields": [],
+      "final_errors": [],
+      "rationale": "The catalog moved from div.product-card cards to a table, so the old item selector matched nothing. Items are now the tr.row rows in table.catalog tbody, which skips the thead header row. Name and url come from the link in td.c-name, price from td.c-price, and rating from td.c-rating. For in_stock, the b.ok marker in td.c-stock appears only for available items. Out-of-stock rows such as Natilla show '✖ agotado' with no marker, so they read false."
+    },
+    {
+      "scenario": "list_markup",
+      "difficulty": "hard",
+      "summary": "Semantic <ul>/<dl> markup with new BEM names",
+      "outcome": "correct",
+      "attempts": 1,
+      "survives_next_deploy": true,
+      "seconds": 4.35,
+      "usage": {
+        "input_tokens": 59,
+        "output_tokens": 408,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 3301
+      },
+      "cost_usd": 0.024901,
+      "wrong_fields": [],
+      "final_errors": [],
+      "rationale": "The page moved from div.product-card to a BEM list (ul.catalog-list > li.catalog-item), so the old item selector matched nothing. The fields now use the BEM classes. Name and url come from a.catalog-item__link. Price comes from dd.catalog-item__price. Rating comes from dd.catalog-item__rating, where the number transform takes 4.8 from '4.8 / 5'. in_stock now uses the data-available=\"true\" attribute, so it matches only for items that are in stock. This gives Natilla false, which matches the anchor."
+    },
+    {
+      "scenario": "hashed_classes",
+      "difficulty": "hard",
+      "summary": "CSS-module hashed classes; rating only in aria-label",
+      "outcome": "correct",
+      "attempts": 1,
+      "survives_next_deploy": true,
+      "seconds": 5.05,
+      "usage": {
+        "input_tokens": 59,
+        "output_tokens": 481,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 3532
+      },
+      "cost_usd": 0.027516,
+      "wrong_fields": [],
+      "final_errors": [],
+      "rationale": "The site moved to CSS-module markup, so div.product-card no longer matches anything and the item count dropped to 0. Records are now article elements with hashed classes, so I match them by class prefix: article[class^=\"Card_root\"]. The name comes from the h2 with a Card_title prefix, and the price from the p with a Card_price prefix. The rating is now only in the stars div's aria-label (\"4.8 de 5 estrellas\"), so I read that attribute with the number transform. The url is the product link matched by href^=\"/p/\". For in_stock, the in-stock span.stock.in became a Badge_ok badge, while sold-out items show Badge_warn instead, so in_stock checks whether a Badge_ok element exists."
+    },
+    {
+      "scenario": "full_redesign",
+      "difficulty": "hard",
+      "summary": "Full redesign: new nesting, names and rating widget",
+      "outcome": "correct",
+      "attempts": 1,
+      "survives_next_deploy": true,
+      "seconds": 4.61,
+      "usage": {
+        "input_tokens": 59,
+        "output_tokens": 428,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 3817
+      },
+      "cost_usd": 0.027881,
+      "wrong_fields": [],
+      "final_errors": [],
+      "rationale": "The redesign replaced div.product-card with div.tile inside div.shelf__slot, so the old item selector matched nothing. Items now come from div.shelf div.tile, which yields 8 real products and skips the header, promo banner and footer. Name is read from the .tile__label span inside a.tile__anchor, and the url comes from that anchor's href (/p/...). Price is the ins.tile__amount element, which excludes the 'IVA incluido' tax note. Rating is small.tile__score-num. in_stock uses .flag--avail, which is present only in the positive case: the Natilla tile shows .flag--none, so it gives false, matching the anchor."
+    }
+  ]
+}

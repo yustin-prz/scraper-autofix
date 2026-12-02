@@ -1,0 +1,19 @@
+name: pulperia-catalog
+item_selector: div.product-card
+fields:
+  name:
+    selector: h2.product-title
+    transform: text
+  price:
+    selector: span.price
+    transform: price
+  rating:
+    selector: span.rating
+    transform: number
+  url:
+    selector: ''
+    attr: data-href
+    transform: text
+  in_stock:
+    selector: span.stock.in
+    transform: exists

@@ -1,0 +1,32 @@
+# What a correct run looks like. This is everything the healing loop knows;
+# it never sees the benchmark's ground truth.
+min_items: 5
+max_items: 60
+fields:
+  name:
+    type: str
+    unique: true
+  price:
+    type: float
+    min: 100
+    max: 500000
+  rating:
+    type: float
+    min: 0
+    max: 5
+  url:
+    type: str
+    pattern: "^/p/[a-z0-9-]+$"
+    unique: true
+  in_stock:
+    type: bool
+    varies: true
+# Two records from the last good run. Products and prices rarely all change
+# overnight, so if these disappear the selectors are reading the wrong thing.
+anchors:
+  - name: "Café Tarrazú 500 g"
+    price: 4250.0
+    url: "/p/cafe-tarrazu-500"
+  - name: "Natilla Dos Pinos 400 g"
+    price: 1350.0
+    in_stock: false

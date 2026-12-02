@@ -1,0 +1,19 @@
+name: pulperia-catalog
+item_selector: table.catalog tbody tr.row
+fields:
+  name:
+    selector: td.c-name a
+    transform: text
+  price:
+    selector: td.c-price
+    transform: price
+  rating:
+    selector: td.c-rating
+    transform: number
+  url:
+    selector: td.c-name a
+    attr: href
+    transform: text
+  in_stock:
+    selector: td.c-stock b.ok
+    transform: exists

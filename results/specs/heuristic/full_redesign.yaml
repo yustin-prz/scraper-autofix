@@ -1,0 +1,19 @@
+name: pulperia-catalog
+item_selector: div.tile__info
+fields:
+  name:
+    selector: a.tile__anchor
+    transform: text
+  price:
+    selector: ins.tile__amount
+    transform: price
+  rating:
+    selector: small.tile__score-num
+    transform: number
+  url:
+    selector: a.tile__anchor
+    attr: href
+    transform: text
+  in_stock:
+    selector: em.flag.flag--avail
+    transform: exists

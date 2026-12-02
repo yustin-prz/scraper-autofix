@@ -1,0 +1,19 @@
+name: pulperia-catalog
+item_selector: div[data-testid="product"]
+fields:
+  name:
+    selector: a[data-testid="product-link"]
+    transform: text
+  price:
+    selector: '[data-testid="product-price"]'
+    transform: price
+  rating:
+    selector: '[data-testid="product-rating"]'
+    transform: number
+  url:
+    selector: a[data-testid="product-link"]
+    attr: href
+    transform: text
+  in_stock:
+    selector: '[data-testid="in-stock"]'
+    transform: exists

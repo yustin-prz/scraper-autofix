@@ -1,0 +1,259 @@
+{
+  "healer": "heuristic",
+  "model": null,
+  "effort": null,
+  "max_attempts": 3,
+  "run_at": "2026-12-02 15:24",
+  "scenarios": 12,
+  "correct": 10,
+  "silent_wrong": 0,
+  "failed": 2,
+  "durable": 8,
+  "total_cost_usd": null,
+  "rows": [
+    {
+      "scenario": "class_rename",
+      "difficulty": "easy",
+      "summary": "Every class renamed by a design-system migration",
+      "outcome": "correct",
+      "attempts": 1,
+      "survives_next_deploy": true,
+      "seconds": 0.15,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "cost_usd": null,
+      "wrong_fields": [],
+      "final_errors": [],
+      "rationale": "heuristic: anchor-based container + similarity-ranked field selectors"
+    },
+    {
+      "scenario": "wrapper_added",
+      "difficulty": "easy",
+      "summary": "New wrapper divs and title tag changed h2 → h3",
+      "outcome": "correct",
+      "attempts": 1,
+      "survives_next_deploy": true,
+      "seconds": 0.02,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "cost_usd": null,
+      "wrong_fields": [],
+      "final_errors": [],
+      "rationale": "heuristic: anchor-based container + similarity-ranked field selectors"
+    },
+    {
+      "scenario": "rating_to_aria",
+      "difficulty": "medium",
+      "summary": "Rating number replaced by stars; value only in aria-label",
+      "outcome": "correct",
+      "attempts": 1,
+      "survives_next_deploy": true,
+      "seconds": 0.02,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "cost_usd": null,
+      "wrong_fields": [],
+      "final_errors": [],
+      "rationale": "heuristic: anchor-based container + similarity-ranked field selectors"
+    },
+    {
+      "scenario": "link_to_data_attr",
+      "difficulty": "medium",
+      "summary": "Title link removed; URL moved to a data-href on the card",
+      "outcome": "correct",
+      "attempts": 1,
+      "survives_next_deploy": true,
+      "seconds": 0.01,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "cost_usd": null,
+      "wrong_fields": [],
+      "final_errors": [],
+      "rationale": "heuristic: anchor-based container + similarity-ranked field selectors"
+    },
+    {
+      "scenario": "price_split",
+      "difficulty": "medium",
+      "summary": "Price split into spans plus a decoy struck-through old price",
+      "outcome": "correct",
+      "attempts": 1,
+      "survives_next_deploy": true,
+      "seconds": 0.02,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "cost_usd": null,
+      "wrong_fields": [],
+      "final_errors": [],
+      "rationale": "heuristic: anchor-based container + similarity-ranked field selectors"
+    },
+    {
+      "scenario": "stock_as_button",
+      "difficulty": "medium",
+      "summary": "Stock badge replaced by an enabled/disabled cart button",
+      "outcome": "failed",
+      "attempts": 3,
+      "survives_next_deploy": null,
+      "seconds": 0.03,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "cost_usd": null,
+      "wrong_fields": [
+        "in_stock"
+      ],
+      "final_errors": [
+        "field 'in_stock': same value False on every item (selector probably wrong)"
+      ],
+      "rationale": "heuristic: anchor-based container + similarity-ranked field selectors"
+    },
+    {
+      "scenario": "sponsored_decoys",
+      "difficulty": "medium",
+      "summary": "Sponsored ad cards with the same class injected in the list",
+      "outcome": "failed",
+      "attempts": 3,
+      "survives_next_deploy": null,
+      "seconds": 0.04,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "cost_usd": null,
+      "wrong_fields": [
+        "in_stock",
+        "name",
+        "price",
+        "rating",
+        "url"
+      ],
+      "final_errors": [
+        "field 'name': values are not unique",
+        "field 'price': empty on 3/11 items",
+        "field 'rating': empty on 3/11 items",
+        "field 'url': 3 values do not match /^/p/[a-z0-9-]+$/, e.g. '/ads/click?id=77'",
+        "field 'url': values are not unique"
+      ],
+      "rationale": "heuristic: anchor-based container + similarity-ranked field selectors"
+    },
+    {
+      "scenario": "test_ids_only",
+      "difficulty": "medium",
+      "summary": "Utility-CSS rewrite; only data-testid attributes are stable",
+      "outcome": "correct",
+      "attempts": 1,
+      "survives_next_deploy": false,
+      "seconds": 0.02,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "cost_usd": null,
+      "wrong_fields": [],
+      "final_errors": [],
+      "rationale": "heuristic: anchor-based container + similarity-ranked field selectors"
+    },
+    {
+      "scenario": "cards_to_table",
+      "difficulty": "hard",
+      "summary": "Card grid rebuilt as a table",
+      "outcome": "correct",
+      "attempts": 1,
+      "survives_next_deploy": true,
+      "seconds": 0.01,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "cost_usd": null,
+      "wrong_fields": [],
+      "final_errors": [],
+      "rationale": "heuristic: anchor-based container + similarity-ranked field selectors"
+    },
+    {
+      "scenario": "list_markup",
+      "difficulty": "hard",
+      "summary": "Semantic <ul>/<dl> markup with new BEM names",
+      "outcome": "correct",
+      "attempts": 1,
+      "survives_next_deploy": true,
+      "seconds": 0.02,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "cost_usd": null,
+      "wrong_fields": [],
+      "final_errors": [],
+      "rationale": "heuristic: anchor-based container + similarity-ranked field selectors"
+    },
+    {
+      "scenario": "hashed_classes",
+      "difficulty": "hard",
+      "summary": "CSS-module hashed classes; rating only in aria-label",
+      "outcome": "correct",
+      "attempts": 1,
+      "survives_next_deploy": false,
+      "seconds": 0.02,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "cost_usd": null,
+      "wrong_fields": [],
+      "final_errors": [],
+      "rationale": "heuristic: anchor-based container + similarity-ranked field selectors"
+    },
+    {
+      "scenario": "full_redesign",
+      "difficulty": "hard",
+      "summary": "Full redesign: new nesting, names and rating widget",
+      "outcome": "correct",
+      "attempts": 1,
+      "survives_next_deploy": true,
+      "seconds": 0.03,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "cost_usd": null,
+      "wrong_fields": [],
+      "final_errors": [],
+      "rationale": "heuristic: anchor-based container + similarity-ranked field selectors"
+    }
+  ]
+}

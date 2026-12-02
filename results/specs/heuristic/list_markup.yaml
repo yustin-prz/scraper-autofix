@@ -1,0 +1,19 @@
+name: pulperia-catalog
+item_selector: li.catalog-item
+fields:
+  name:
+    selector: a.catalog-item__link
+    transform: text
+  price:
+    selector: dd.catalog-item__price
+    transform: price
+  rating:
+    selector: dd.catalog-item__rating
+    transform: number
+  url:
+    selector: a.catalog-item__link
+    attr: href
+    transform: text
+  in_stock:
+    selector: dd[data-available="true"]
+    transform: exists

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Pulpería Online · Catálogo</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script>window.__STATE__ = {"session": "anon", "ab": ["grid-v2"]};</script>
+  <script src="/static/analytics.js" async></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="/">Pulpería Online</a>
+    <nav><a href="/ofertas">Ofertas</a><a href="/despensa">Despensa</a><a href="/bebidas">Bebidas</a></nav>
+    <form class="search"><input name="q" placeholder="Buscar productos"></form>
+  </header>
+  <div class="promo-banner">Envío gratis en compras mayores a ₡15 000</div>
+  <main>
+    <div class="grid grid-cols-4 gap-6">
+    <div class="flex flex-col gap-2 rounded-xl p-4 shadow" data-testid="product">
+      <a class="text-lg font-semibold hover:underline" data-testid="product-link" href="/p/cafe-tarrazu-500">Café Tarrazú 500 g</a>
+      <div class="flex items-center justify-between">
+        <span class="text-xl font-bold" data-testid="product-price">₡4 250</span>
+        <span class="text-sm text-amber-500" data-testid="product-rating">★ 4.8</span>
+      </div>
+      <span class="text-xs" data-testid="in-stock">En stock</span>
+    </div>
+    <div class="flex flex-col gap-2 rounded-xl p-4 shadow" data-testid="product">
+      <a class="text-lg font-semibold hover:underline" data-testid="product-link" href="/p/salsa-lizano-700">Salsa Lizano 700 ml</a>
+      <div class="flex items-center justify-between">
+        <span class="text-xl font-bold" data-testid="product-price">₡2 190</span>
+        <span class="text-sm text-amber-500" data-testid="product-rating">★ 4.9</span>
+      </div>
+      <span class="text-xs" data-testid="in-stock">En stock</span>
+    </div>
+    <div class="flex flex-col gap-2 rounded-xl p-4 shadow" data-testid="product">
+      <a class="text-lg font-semibold hover:underline" data-testid="product-link" href="/p/natilla-400">Natilla Dos Pinos 400 g</a>
+      <div class="flex items-center justify-between">
+        <span class="text-xl font-bold" data-testid="product-price">₡1 350</span>
+        <span class="text-sm text-amber-500" data-testid="product-rating">★ 4.3</span>
+      </div>
+      <span class="text-xs" data-testid="out-of-stock">Agotado</span>
+    </div>
+    <div class="flex flex-col gap-2 rounded-xl p-4 shadow" data-testid="product">
+      <a class="text-lg font-semibold hover:underline" data-testid="product-link" href="/p/tortillas-maiz-10">Tortillas de maíz (10 u)</a>
+      <div class="flex items-center justify-between">
+        <span class="text-xl font-bold" data-testid="product-price">₡990</span>
+        <span class="text-sm text-amber-500" data-testid="product-rating">★ 4.1</span>
+      </div>
+      <span class="text-xs" data-testid="in-stock">En stock</span>
+    </div>
+    <div class="flex flex-col gap-2 rounded-xl p-4 shadow" data-testid="product">
+      <a class="text-lg font-semibold hover:underline" data-testid="product-link" href="/p/arroz-2kg">Arroz Tío Pelón 2 kg</a>
+      <div class="flex items-center justify-between">
+        <span class="text-xl font-bold" data-testid="product-price">₡2 875</span>
+        <span class="text-sm text-amber-500" data-testid="product-rating">★ 4.6</span>
+      </div>
+      <span class="text-xs" data-testid="in-stock">En stock</span>
+    </div>
+    <div class="flex flex-col gap-2 rounded-xl p-4 shadow" data-testid="product">
+      <a class="text-lg font-semibold hover:underline" data-testid="product-link" href="/p/frijoles-negros-800">Frijoles negros 800 g</a>
+      <div class="flex items-center justify-between">
+        <span class="text-xl font-bold" data-testid="product-price">₡1 640</span>
+        <span class="text-sm text-amber-500" data-testid="product-rating">★ 4.2</span>
+      </div>
+      <span class="text-xs" data-testid="out-of-stock">Agotado</span>
+    </div>
+    <div class="flex flex-col gap-2 rounded-xl p-4 shadow" data-testid="product">
+      <a class="text-lg font-semibold hover:underline" data-testid="product-link" href="/p/chocolate-gallito">Chocolate Gallito 100 g</a>
+      <div class="flex items-center justify-between">
+        <span class="text-xl font-bold" data-testid="product-price">₡1 150</span>
+        <span class="text-sm text-amber-500" data-testid="product-rating">★ 4.7</span>
+      </div>
+      <span class="text-xs" data-testid="in-stock">En stock</span>
+    </div>
+    <div class="flex flex-col gap-2 rounded-xl p-4 shadow" data-testid="product">
+      <a class="text-lg font-semibold hover:underline" data-testid="product-link" href="/p/agua-coco-1l">Agua de coco 1 L</a>
+      <div class="flex items-center justify-between">
+        <span class="text-xl font-bold" data-testid="product-price">₡1 990</span>
+        <span class="text-sm text-amber-500" data-testid="product-rating">★ 3.9</span>
+      </div>
+      <span class="text-xs" data-testid="in-stock">En stock</span>
+    </div>
+    </div>
+  </main>
+  <footer><p>© 2026 Pulpería Online · Alajuela, Costa Rica</p></footer>
+  <script>document.querySelectorAll('img').forEach(i => i.loading = 'lazy');</script>
+</body>
+</html>

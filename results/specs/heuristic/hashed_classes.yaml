@@ -1,0 +1,20 @@
+name: pulperia-catalog
+item_selector: article.Card_root__3kXa9
+fields:
+  name:
+    selector: h2.Card_title__f7Hk2
+    transform: text
+  price:
+    selector: p.Card_price__9dLm1
+    transform: price
+  rating:
+    selector: div.Stars_root__T4c
+    attr: aria-label
+    transform: number
+  url:
+    selector: a.Card_link__aP9e2
+    attr: href
+    transform: text
+  in_stock:
+    selector: span.Badge_ok__x81Qz
+    transform: exists

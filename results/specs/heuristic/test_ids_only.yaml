@@ -1,0 +1,19 @@
+name: pulperia-catalog
+item_selector: div.flex.flex-col.gap-2.rounded-xl.p-4.shadow
+fields:
+  name:
+    selector: a.text-lg.font-semibold
+    transform: text
+  price:
+    selector: span.text-xl.font-bold
+    transform: price
+  rating:
+    selector: span.text-sm.text-amber-500
+    transform: number
+  url:
+    selector: a.text-lg.font-semibold
+    attr: href
+    transform: text
+  in_stock:
+    selector: span[data-testid="in-stock"]
+    transform: exists
